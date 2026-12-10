@@ -62,6 +62,13 @@ if filtered_df.empty:
 # Get the most recent data
 latest = df.iloc[-1]
 
+# Show the latest reporting month
+latest_month = df["Date"].max().strftime("%B %Y")
+
+st.caption(
+    f"Latest available reporting month: {latest_month}"
+)
+
 # ---------------------------------
 # CALCULATE MONTHLY CHANGES
 # ---------------------------------
