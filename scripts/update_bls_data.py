@@ -150,22 +150,68 @@ data_folder.mkdir(
 
 file_path = data_folder / "labor_data.csv"
 
-# Preserve historical data when updating
+# ----------------------------------
+# PRESERVE HISTORICAL DATA
+# ----------------------------------
+
 if file_path.exists():
 
     old_data = pd.read_csv(file_path)
 
-    df = pd.concat(
-        [old_data, df],
-        ignore_index=True
-    )
+    # Use Date as the index for both datasets
+    old_data = old_data.set_index("Date")
 
-    df = df.drop_duplicates(
-        subset="Date",
-        keep="last"
-    )
+    new_data = df.set_index("Date")
 
+    # Keep existing values when new data is missing
+    # Use newly released values when available
+    updated_data = new_data.combine_first(old_data)
+
+    # Convert back to a regular table
+    df = updated_data.reset_index()
+
+    # Sort by date
     df = df.sort_values("Date")
+
+# ----------------------------------
+# DATA QUALITY CHECK
+# ----------------------------------
+
+# Make sure all required columns exist
+required_columns = [
+    "Date",
+    "Nonfarm_Employment",
+    "Unemployment_Rate",
+    "Participation_Rate",
+    "Employment_Population_Ratio",
+    "Hourly_Earnings",
+    "Weekly_Hours"
+]
+
+missing_columns = [
+    column
+    for column in required_columns
+    if column not in df.columns
+]
+
+if missing_columns:
+    raise ValueError(
+        f"Missing required columns: {missing_columns}"
+    )
+
+# Make sure there are no duplicate months
+if df["Date"].duplicated().any():
+    raise ValueError(
+        "Duplicate dates found in the dataset."
+    )
+
+# Make sure at least one year of data exists
+if len(df) < 12:
+    raise ValueError(
+        "Dataset contains fewer than 12 months."
+    )
+
+print("Data quality checks passed!")
 
 # Save CSV
 df.to_csv(
