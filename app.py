@@ -8,13 +8,18 @@ st.set_page_config(
 )
 
 # Dashboard title
-st.title("US Labor Market Dashboard")
+st.title("💜 US Labor Market Dashboard")
 
-st.write(
-    "Tracking employment, unemployment, wages, "
-    "and labor force participation using data "
-    "from the Bureau of Labor Statistics."
+st.markdown(
+    "**Employment • Unemployment • Wages • Workforce Trends**"
 )
+
+st.caption(
+    "Data Source: U.S. Bureau of Labor Statistics"
+)
+
+st.divider()
+
 
 # Load the data
 df = pd.read_csv(
@@ -145,7 +150,10 @@ chart_data = filtered_df.set_index("Date")[
     "Unemployment_Rate"
 ]
 
-st.line_chart(chart_data)
+st.line_chart(
+    chart_data,
+    color="#7041A6"
+)
 
 # ---------------------------------
 # NONFARM EMPLOYMENT GRAPH
@@ -154,7 +162,8 @@ st.line_chart(chart_data)
 st.subheader("Total Nonfarm Employment Over Time")
 
 st.line_chart(
-    filtered_df.set_index("Date")["Nonfarm_Employment"]
+    filtered_df.set_index("Date")["Nonfarm_Employment"],
+    color="#A77BD8"
 )
 
 st.caption(
@@ -170,7 +179,8 @@ st.subheader("Labor Force Participation and Employment")
 st.line_chart(
     filtered_df.set_index("Date")[
         ["Participation_Rate", "Employment_Population_Ratio"]
-    ]
+    ],
+    color=["#7041A6", "#D98DB3"]
 )
 
 st.caption(
@@ -184,7 +194,8 @@ st.caption(
 st.subheader("Average Hourly Earnings Over Time")
 
 st.line_chart(
-    filtered_df.set_index("Date")["Hourly_Earnings"]
+    filtered_df.set_index("Date")["Hourly_Earnings"],
+    color="#D98DB3"
 )
 
 st.caption(
@@ -198,7 +209,8 @@ st.caption(
 st.subheader("Average Weekly Hours Worked")
 
 st.line_chart(
-    filtered_df.set_index("Date")["Weekly_Hours"]
+    filtered_df.set_index("Date")["Weekly_Hours"],
+    color="#9670C3"
 )
 
 st.caption(
